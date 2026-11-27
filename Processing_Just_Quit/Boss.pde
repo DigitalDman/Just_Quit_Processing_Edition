@@ -31,7 +31,7 @@ class Boss{
   // Dash attack variables \\
   // Save the dash locations to the right & left
   PVector dash_positions[] = {new PVector(21, 335),  new PVector(621, 335) };
-  String current_side = "LEFT";
+  String current_side = "RIGHT";
   int current_dash = 0; // Track how many times we've dashing
   int dash_ammount = 3; // Tracl how many times we're dashing
   // Charge timer & timer length
@@ -113,8 +113,10 @@ class Boss{
     //Limit the bosses y position
     position.y = constrain(position.y, 0, 340);
     
-    // Check if we're near our target position
-    if (position.x > target_position.x - 3 && position.x < target_position.x + 3){
+    //println(target_position.x - 3 + "          " + target_position.x + 3 + "          " + position.x);
+    // Check if we're near our target position (the - target_position is for when the scale is flipped)
+    if (position.x > target_position.x - 3 && position.x < target_position.x + 3 ||
+        position.x > -target_position.x - 3 && position.x < -target_position.x + 3){
       return true;
     } else {
        return false; 

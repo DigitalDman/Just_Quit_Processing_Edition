@@ -120,7 +120,7 @@ class Boss{
       return true;
     } else {
        return false; 
-    }
+    } // Close side detection if's
   } // close move func 
   
     // Animate sprite sheet function
@@ -173,8 +173,13 @@ class Boss{
       } // Close movement if.
       
     } else {
-       dash_charge_timer -= 1;
+       dash_charge_timer -= 1; // Update our charge timer to telegraph the attack
+       // Flip the sprite & position since we're charging facing left
+       pushMatrix();
+       scale(-1, 1);
+       position.x = -abs(position.x);
        newAnimation(boss_spritesheet, new PVector(30, 30), new PVector(0,0), 10, position, 2);
+       popMatrix();
     } // Close left side & timer change if-else
     
     
@@ -191,9 +196,15 @@ class Boss{
       } // Close movement if.
       
     } else {
-       dash_charge_timer -= 1;
+       dash_charge_timer -= 1; // Update our charge timer to telegraph the attack
+       // Reset the scale & position as we're charging to face the right
+       pushMatrix();
+       scale(1, 1);
+       position.x = abs(position.x);
        newAnimation(boss_spritesheet, new PVector(30, 30), new PVector(0,0), 10, position, 2);
-    } // Close left side & timer change if-else
+       popMatrix();
+       
+    } // Close right side & timer change if-else
     
   } // Close dash function
   

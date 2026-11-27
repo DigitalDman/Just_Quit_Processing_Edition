@@ -24,12 +24,19 @@ class Boss{
   // Follow attack \\
   // These are both floats cause my method of doing timers uses frameRate, which is a float
   PVector player_position = new PVector(0, 0); // For this attack we want to track the player position
+  // Timer variable & timer length
   float follow_timer = 0;
   float total_follow_time;
+  
   // Dash attack variables \\
   // Save the dash locations to the right & left
   PVector dash_positions[] = {new PVector(21, 335),  new PVector(621, 335) };
-  boolean dash_started = false; // To make sure the dash only runs once.
+  String current_side = "LEFT";
+  int current_dash = 0; // Track how many times we've dashing
+  int dash_ammount = 3; // Tracl how many times we're dashing
+  // Charge timer & timer length
+  float dash_charge_timer;
+  float total_charge_time;
   
   Boss(PVector pos){
     position = pos;
@@ -46,6 +53,10 @@ class Boss{
     total_follow_time = 20 * frameRate;
     follow_timer = 0;
     current_attack = 1;
+    
+    // Dash attack initialization
+    total_charge_time = 1 * frameRate;
+    dash_charge_timer = total_charge_time; // Start the timer 
   } // Close constructor
   
   
@@ -54,9 +65,8 @@ class Boss{
     
     //move(player_position, velocity.copy());
     //*
-    if (!dash_started){
-      dash_started = true;
-      dash(3, "LEFT", 0);
+    if (current_dash < dash_ammount){
+      dash();
     } //*/
   } // Close display func
   
@@ -146,16 +156,43 @@ class Boss{
   
   
   // Dash function for my dash attack \\
-  void dash(int dash_ammount, String current_side, int current_dash){
+  void dash(){
     
-    if (current_side == "LEFT"){
-      if ( move(dash_positions[1], velocity.copy() )){
-        println("HI");
-        //dash( dash_ammount, current_side, current_dash + 1);
-      } else {
-        dash( dash_ammount, current_side, current_dash );
-      }
-    } // Close left side if
+    // DASH RIGHT LOGIC
+    if (current_side == "LEFT" && dash_charge_timer <= 0){
+      // Make sure we dash right if we're on the left side & our charge time is over
+      
+      // Keep checking to see if we're at the end. The dash is at *6 x-velocity.
+      if ( move(dash_positions[1], new PVector(velocity.x * 6, velocity.y) )){
+        // Tell our code we're moving onto the next dash, what side we're going to now & reset our charge timer.
+        current_dash += 1; 
+        current_side = "RIGHT";
+        dash_charge_timer = total_charge_time;
+      } // Close movement if.
+      
+    } else {
+       dash_charge_timer -= 1;
+       newAnimation(boss_spritesheet, new PVector(30, 30), new PVector(0,0), 10, position, 2);
+    } // Close left side & timer change if-else
+    
+    
+    // DASH LEFT LOGIC
+    if (current_side == "RIGHT" && dash_charge_timer <= 0){
+      
+      // Keep checking to see if we're at the end  
+      if ( move(dash_positions[0], new PVector(velocity.x * 6, velocity.y) )){
+        // Tell our code we're moving onto the next dash, what side we're going to now & reset our charge timer.
+        current_dash += 1; 
+        current_side = "LEFT";
+        dash_charge_timer = total_charge_time;
+        println("END");
+      } // Close movement if.
+      
+    } else {
+       dash_charge_timer -= 1;
+       newAnimation(boss_spritesheet, new PVector(30, 30), new PVector(0,0), 10, position, 2);
+    } // Close left side & timer change if-else
+    
   } // Close dash function
   
 } // close player class

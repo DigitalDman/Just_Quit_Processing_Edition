@@ -26,6 +26,10 @@ class Boss{
   PVector player_position = new PVector(0, 0); // For this attack we want to track the player position
   float follow_timer = 0;
   float total_follow_time;
+  // Dash attack variables \\
+  // Save the dash locations to the right & left
+  PVector dash_positions[] = {new PVector(21, 335),  new PVector(621, 335) };
+  boolean dash_started = false; // To make sure the dash only runs once.
   
   Boss(PVector pos){
     position = pos;
@@ -48,7 +52,12 @@ class Boss{
   void display(){
     updateBar(); // Call the update bossBar function
     
-    move(player_position, velocity.copy());
+    //move(player_position, velocity.copy());
+    //*
+    if (!dash_started){
+      dash_started = true;
+      dash(3, "LEFT", 0);
+    } //*/
   } // Close display func
   
   void updateBar(){
@@ -59,7 +68,7 @@ class Boss{
   
   
   //// MOVE FUNCTION
-  void move(PVector target_position, PVector vel){
+  boolean move(PVector target_position, PVector vel){
     // So! We want to take a target position because we can use this to move to set locations for every other attack    
     //println(position);
     
@@ -94,6 +103,12 @@ class Boss{
     //Limit the bosses y position
     position.y = constrain(position.y, 0, 340);
     
+    // Check if we're near our target position
+    if (position.x > target_position.x - 3 && position.x < target_position.x + 3){
+      return true;
+    } else {
+       return false; 
+    }
   } // close move func 
   
     // Animate sprite sheet function
@@ -126,6 +141,21 @@ class Boss{
       int(sprite_size.x), int(sprite_size.y),
       int(center_pos.x), int(center_pos.y),
       int(sprite_size.x), int(sprite_size.y) );
+    
   } // close Split Sprites func
+  
+  
+  // Dash function for my dash attack \\
+  void dash(int dash_ammount, String current_side, int current_dash){
+    
+    if (current_side == "LEFT"){
+      if ( move(dash_positions[1], velocity.copy() )){
+        println("HI");
+        //dash( dash_ammount, current_side, current_dash + 1);
+      } else {
+        dash( dash_ammount, current_side, current_dash );
+      }
+    } // Close left side if
+  } // Close dash function
   
 } // close player class

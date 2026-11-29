@@ -40,13 +40,13 @@ class Boss{
   float total_charge_time;
   
   // Bullet attack variables \\
-  
   // What our angle currently is
   //(Starts at 43 due to that being the calculated minimum)
   float current_angle = 40; 
   
   float angle_interval = 12; // How much our angle is going to increase by
   ArrayList<Bullet> bullets = new ArrayList<Bullet>(); // Stores all our bullets
+  boolean bullets_spawned = false;
   
   Boss(PVector pos){
     position = pos;
@@ -66,7 +66,7 @@ class Boss{
     
     // Dash attack initialization
     total_charge_time = 1 * frameRate;
-    dash_charge_timer = total_charge_time; // Start the timer 
+    dash_charge_timer = total_charge_time; // Start the timer
   } // Close constructor
   
   
@@ -253,11 +253,24 @@ class Boss{
           } // Close bullet spawn while
           
           
-          // Display all our bullets
-          for (Bullet bullet : bullets){
+          // Check all our bullets
+          for (int i = bullets.size() - 1; i >= 0; i -= 1){
+            Bullet bullet = bullets.get( i ); // Save what bullet we're looking at
+            
+            // Draw our bullets
             bullet.display();
-          } // Close bullet for-each
-          
+            
+            // Remove them if they hit the ground
+            if (bullet.position.y > 350){
+              bullets.remove( bullet );
+              
+              // Once the last bullet gets removed reset the attack pattern
+              if (i == 0){
+                current_attack = 1;
+              } // close final bullet check
+            } // Close 
+            
+          } // Close bullet for loop (initially wrote as a for each
           
           ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
         } // Close jump else (when the boss is near the top)

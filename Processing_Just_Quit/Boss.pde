@@ -43,9 +43,9 @@ class Boss{
   
   // What our angle currently is
   //(Starts at 43 due to that being the calculated minimum)
-  float current_angle = 43; 
+  float current_angle = 25; 
   
-  float angle_interval = 15; // How much our angle is going to increase by
+  float angle_interval = 12; // How much our angle is going to increase by
   ArrayList<Bullet> bullets = new ArrayList<Bullet>(); // Stores all our bullets
   
   Boss(PVector pos){
@@ -240,8 +240,9 @@ class Boss{
           
           // Display our boss sprite \\
           
-          // Use a loop to spawn our bullets (137 degrees was the calculated maximum)
-          while ( current_angle < 137 ){
+          // Use a loop to spawn our bullets (using 140 to make sure it can display at any angle between 137)
+          while ( current_angle <= 150 ){
+            
             // Generate a new bullet at our new angle
             bullets.add( new Bullet( position.copy(), current_angle ) );
             

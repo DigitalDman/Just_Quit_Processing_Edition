@@ -43,7 +43,7 @@ class Boss{
   
   // What our angle currently is
   //(Starts at 43 due to that being the calculated minimum)
-  float current_angle = 25; 
+  float current_angle = 40; 
   
   float angle_interval = 12; // How much our angle is going to increase by
   ArrayList<Bullet> bullets = new ArrayList<Bullet>(); // Stores all our bullets
@@ -238,7 +238,10 @@ class Boss{
           // What happens after our boss is in the skys?
           //println("TEST");
           
-          // Display our boss sprite \\
+          // Randomize the angle interval if we still need to generate the bullets
+          if (current_angle <= 150){
+            angle_interval = int( random(12, 20) );
+          } // Close angle_interval randomizer
           
           // Use a loop to spawn our bullets (using 140 to make sure it can display at any angle between 137)
           while ( current_angle <= 150 ){
@@ -254,6 +257,9 @@ class Boss{
           for (Bullet bullet : bullets){
             bullet.display();
           } // Close bullet for-each
+          
+          
+          
           
           ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
         } // Close jump else (when the boss is near the top)

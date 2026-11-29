@@ -33,7 +33,8 @@ class Boss{
   PVector dash_positions[] = {new PVector(21, 335),  new PVector(621, 335) };
   String current_side = "RIGHT";
   int current_dash = 0; // Track how many times we've dashing
-  int dash_ammount = 3; // Tracl how many times we're dashing
+  int dash_ammount = 3; // Track how many times we're dashing
+  int vel_multiplier = 6;
   // Charge timer & timer length
   float dash_charge_timer;
   float total_charge_time;
@@ -64,10 +65,23 @@ class Boss{
     updateBar(); // Call the update bossBar function
     
     //move(player_position, velocity.copy());
-    //*
+    /*
     if (current_dash < dash_ammount){
       dash();
     } //*/
+    
+    
+    // BULLET RAIN LOGIC (starting with the jump)
+    //*
+      // Move to the center x of the screen
+    if ( move(new PVector(320, 335), new PVector( velocity.x * vel_multiplier, 0)) ){ 
+        // Jump into the air after moving around the center of the screen
+        if (position.y > 50){
+          position.y -= velocity.y;
+        } // Close jump if
+        
+    } // Close center move if */
+    
   } // Close display func
   
   void updateBar(){
@@ -105,8 +119,7 @@ class Boss{
       position.x = constrain(position.x, 0, width - 15 );
     } // Close left-right if
     
-    // Move the boss
-    position.x += vel.x;
+    // Boss gravity
     position.y += vel.y;
     vel.y += acceleration.y;
     
@@ -114,11 +127,13 @@ class Boss{
     position.y = constrain(position.y, 0, 340);
     
     //println(target_position.x - 3 + "          " + target_position.x + 3 + "          " + position.x);
-    // Check if we're near our target position (the - target_position is for when the scale is flipped)
+    // Check if we're near our target x position (the - target_position is for when the scale is flipped)
     if (position.x > target_position.x - 3 && position.x < target_position.x + 3 ||
         position.x > -target_position.x - 3 && position.x < -target_position.x + 3){
       return true;
     } else {
+       // This way the boss only tries to move if we're not around the target position
+       position.x += vel.x;
        return false; 
     } // Close side detection if's
   } // close move func 
@@ -187,7 +202,7 @@ class Boss{
     if (current_side == "RIGHT" && dash_charge_timer <= 0){
       
       // Keep checking to see if we're at the end  
-      if ( move(dash_positions[0], new PVector(velocity.x * 6, velocity.y) )){
+      if ( move(dash_positions[0], new PVector(velocity.x * vel_multiplier, velocity.y) )){
         // Tell our code we're moving onto the next dash, what side we're going to now & reset our charge timer.
         current_dash += 1; 
         current_side = "LEFT";

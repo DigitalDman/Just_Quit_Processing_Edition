@@ -13,7 +13,7 @@ void setup() {
   imageMode(CENTER); // Set the image mode to the center as all our sprite measurements were done from the center
 
   // Initialize classes \\
-  boss = new Boss( new PVector(300, 200) );
+  boss = new Boss( new PVector(100, 350) );
   player = new Player( new PVector(width/2, height/2) );
   
   // Setting up my battle music

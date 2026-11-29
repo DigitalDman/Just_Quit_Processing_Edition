@@ -259,8 +259,6 @@ class Boss{
           } // Close bullet for-each
           
           
-          
-          
           ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
         } // Close jump else (when the boss is near the top)
     } // Close center move if */

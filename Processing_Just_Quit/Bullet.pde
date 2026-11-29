@@ -30,11 +30,29 @@ class Bullet{
   
   /// Display function \\\
   void display(){
+    // display the indicator lines \\
+    indicatorLine();    
     
+    // Display the bullet circle
     fill(255, 0, 0); // Fill w/ red
     circle(position.x, position.y, 10);
     
   } // close display function
+  
+  
+  
+  // Display the indicator line \\
+  void indicatorLine(){
+    
+    strokeWeight(10); // Make a thick line
+    stroke(255, 255, 0); // make it a yellow line
+    
+    // Display our thick black line that will go off screen (will be burried under the grass)
+    line(position.x, position.y,     position.x + velocity.x * 150, position.y + velocity.y * 150);
+    
+    noStroke(); // Reset our stroke
+    
+  } // close indicator line function
   
   
 } // Close bullet class

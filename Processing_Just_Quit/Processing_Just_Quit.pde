@@ -25,18 +25,19 @@ void setup() {
 
 void draw() {
   background(65, 138, 186);
-  // Draw ground
-  fill(82, 166, 93);
-  rectMode(CORNERS);
-  noStroke();
-  rect(0, 350, width, height);
-  
   // Update our player & boss displays
   player.display();
   boss.display();
   
   // Feed the boss the player position
   boss.player_position = player.position.copy();
+  
+  
+  // Draw ground
+  fill(82, 166, 93);
+  rectMode(CORNERS);
+  noStroke();
+  rect(0, 350, width, height);
 } // Close draw
 
 

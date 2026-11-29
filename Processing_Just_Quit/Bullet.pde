@@ -16,10 +16,10 @@ class Bullet{
     This is so we can calculate the velocity vectors
     along with shifting the bullets a few pixels infront of the boss when generating*/
     
-  Bullet( PVector boss_position, float angle ){
+  Bullet( PVector boss_pos, float angle ){
     // Set the initial bullet position to the center of the boss
     //println(angle);
-    position = boss_position;
+    position = new PVector(abs(boss_pos.x), boss_pos.y );
     
     // Calculate the x & y velocity vectors
     velocity.x = total_velocity * cos( radians(angle) );

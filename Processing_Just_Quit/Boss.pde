@@ -7,7 +7,7 @@ class Boss{
   int direction = 1;
   
   // Health bar variables
-  int health = 10;
+  int health = 5;
   PVector bar_pos = new PVector(320, 425);
   PImage health_back; // Backsprite for the healthbar
   PImage health_fill;
@@ -22,7 +22,7 @@ class Boss{
   int current_attack = 1; // Track what our current attack is
   
   // Follow attack \\
-  // These are both floats cause my method of doing timers uses frameRate, which is a float
+  // These are both floats cause my method of doing timers uses frameRate, which is a float  
   PVector player_position = new PVector(0, 0); // For this attack we want to track the player position
   // Timer variable & timer length
   float follow_timer = 0;
@@ -73,13 +73,54 @@ class Boss{
   void display(){
     updateBar(); // Call the update bossBar function
     
-    //move(player_position, velocity.copy());
-    /*
-    if (current_dash < dash_ammount){
-      dash();
-    } //*/
-    
-    bulletRain();
+    /// ATTACK PATTERN LOGIC
+    switch (current_attack){
+      // Follow attack (1)
+      case 1:
+        follow_timer += 1; // Incriment timer
+        //println( follow_timer / frameRate);
+        
+        // Follow the player for (however long out total time is, currently 20s)
+        if (follow_timer <= total_follow_time){
+          move(player_position, velocity.copy());
+        } else {
+          // Reset follow timer
+          follow_timer = 0;
+          
+          // Randomize dash count (between 3 & 5)
+          dash_ammount = int( random(3, 5) );
+          
+          // Move onto attack #2
+          current_attack = 2;
+        } // Close follow if-else
+        break; // Break from the switch
+        
+     // Dash Attack (2)
+     case 2:
+       // Dash when the boss hasnt finished dashing
+       //*
+      if (current_dash < dash_ammount){
+        dash();
+      } else {
+          // If we're over the dash count move over to the next attack
+          // If we're over half health, just go back to the follow
+          if (health > 5){
+             current_attack = 1; 
+          } else {
+            // If we're under half health its phase 2 & we go to the bullet rain attack (3)
+            current_attack = 3;
+          } // Close next attack
+        
+      }// Close dash if-else*/
+      break;
+      
+      
+      // Bullet Rain (3)
+      case 3:
+        // Resets are already done in the function so we just want to call it
+        bulletRain();
+        break;
+    } // close current_attack switch
     
   } // Close display func
   
@@ -119,6 +160,7 @@ class Boss{
     } // Close left-right if
     
     // Boss gravity
+    position.x += vel.x;
     position.y += vel.y;
     vel.y += acceleration.y;
     
@@ -132,7 +174,6 @@ class Boss{
       return true;
     } else {
        // This way the boss only tries to move if we're not around the target position
-       position.x += vel.x;
        return false; 
     } // Close side detection if's
   } // close move func 
@@ -264,8 +305,9 @@ class Boss{
             if (bullet.position.y > 350){
               bullets.remove( bullet );
               
-              // Once the last bullet gets removed reset the attack pattern
+              // Once the last bullet gets removed reset the attack pattern & angle
               if (i == 0){
+                current_angle = 40;
                 current_attack = 1;
               } // close final bullet check
             } // Close 

@@ -18,8 +18,8 @@ void setup() {
   
   // Setting up my battle music
   fightin_time = new SoundFile(this, "Fightin_Time.mp3" );
-  //fightin_time.play(); // Doing this as a temp thing for now
-  //fightin_time.loop();
+  fightin_time.play(); // Doing this as a temp thing for now
+  fightin_time.loop();
 } // Close setup
 
 

@@ -39,6 +39,15 @@ class Boss{
   float dash_charge_timer;
   float total_charge_time;
   
+  // Bullet attack variables \\
+  
+  // What our angle currently is
+  //(Starts at 43 due to that being the calculated minimum)
+  float current_angle = 43; 
+  
+  float angle_interval = 15; // How much our angle is going to increase by
+  ArrayList<Bullet> bullets = new ArrayList<Bullet>(); // Stores all our bullets
+  
   Boss(PVector pos){
     position = pos;
     
@@ -70,17 +79,7 @@ class Boss{
       dash();
     } //*/
     
-    
-    // BULLET RAIN LOGIC (starting with the jump)
-    //*
-      // Move to the center x of the screen
-    if ( move(new PVector(320, 335), new PVector( velocity.x * vel_multiplier, 0)) ){ 
-        // Jump into the air after moving around the center of the screen
-        if (position.y > 50){
-          position.y -= velocity.y;
-        } // Close jump if
-        
-    } // Close center move if */
+    bulletRain();
     
   } // Close display func
   
@@ -222,5 +221,43 @@ class Boss{
     } // Close right side & timer change if-else
     
   } // Close dash function
+  
+  
+  // BULLET RAIN LOGIC
+  void bulletRain(){
+    //*
+      // Move to the center x of the screen
+    if ( move(new PVector(320, 335), new PVector( velocity.x * vel_multiplier, 0)) ){ 
+        // Jump into the air after moving around the center of the screen
+        if (position.y > 50){
+          position.y -= velocity.y;
+          
+          // Close jump if
+        } else {
+          /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+          // What happens after our boss is in the skys?
+          //println("TEST");
+          
+          // Display our boss sprite \\
+          
+          // Use a loop to spawn our bullets (137 degrees was the calculated maximum)
+          while ( current_angle < 137 ){
+            // Generate a new bullet at our new angle
+            bullets.add( new Bullet( position.copy(), current_angle ) );
+            
+            current_angle += angle_interval; // Incriment by whatever our generated angle is
+          } // Close bullet spawn while
+          
+          
+          // Display all our bullets
+          for (Bullet bullet : bullets){
+            bullet.display();
+          } // Close bullet for-each
+          
+          ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        } // Close jump else (when the boss is near the top)
+    } // Close center move if */
+    
+  } // Close bullet rain function
   
 } // close player class

@@ -1,0 +1,40 @@
+class Bullet{
+  // Position Variables \\
+  PVector position;
+  PVector velocity = new PVector(0, 0);
+  
+  // We want this because we're going to be mathing out our x & y velocity with Trig
+  float total_velocity = 5;
+  
+  
+  /* Open the bullet constructor
+    We want our bosses position & the angle given
+    This is so we can calculate the velocity vectors
+    along with shifting the bullets a few pixels infront of the boss when generating*/
+  Bullet( PVector boss_position, float angle ){
+    // Set the initial bullet position to the center of the boss
+    //println(angle);
+    position = boss_position;
+    
+    // Calculate the x & y velocity vectors
+    velocity.x = total_velocity * cos( radians(angle) );
+    velocity.y = total_velocity * sin( radians(angle) );
+    
+    // Now shift so each bullet is a few pixels infront of the boss
+    // Move it forward a little bit by the displacement
+    position.x += 50 * cos( radians(angle) );
+    position.y += 50 * sin( radians(angle) );
+    
+  } // Close bullet constructor
+  
+  
+  /// Display function \\\
+  void display(){
+    
+    fill(255, 0, 0); // Fill w/ red
+    circle(position.x, position.y, 10);
+    
+  } // close display function
+  
+  
+} // Close bullet class

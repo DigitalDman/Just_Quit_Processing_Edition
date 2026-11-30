@@ -134,6 +134,9 @@ class Player {
     // Reset your gravitational acceleration if your grounded
     if (position.y == ground_limit){
       grav_acceleration = 0.1;
+      
+      // We also want to say we're no longer doing a slam attack
+      slam = false;
     } // Close gravity reset
     
     // Gravity

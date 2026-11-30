@@ -7,7 +7,7 @@ class Boss {
   int direction = 1;
 
   // Health bar variables
-  int health = 5;
+  int health = 10;
   PVector bar_pos = new PVector(320, 425);
   PImage health_back; // Backsprite for the healthbar
   PImage health_fill;
@@ -73,14 +73,15 @@ class Boss {
     dash_charge_timer = total_charge_time; // Start the timer
     
     // Reset the total immunity frames
-    total_i_frames = 0.6 * frameRate;
+    total_i_frames = 0.5 * frameRate;
   } // Close constructor
 
 
   void display() {
     updateBar(); // Call the update bossBar function
-
+    
     /// ATTACK PATTERN LOGIC
+    i_frames -= 1; // Decrement i-frame count
     switch (current_attack) {
       // Follow attack (1)
     case 1:
@@ -289,7 +290,7 @@ class Boss {
 
         // Randomize the angle interval if we still need to generate the bullets
         if (current_angle <= 150) {
-          println("HI");
+          //println("HI");
           angle_interval = int( random(12, 20) );
         } // Close angle_interval randomizer
 
@@ -330,15 +331,16 @@ class Boss {
  
   ////// Collision function
   void collision( PVector object_pos ){
+    //println( position + "           " + object_pos );
     
     // Detect if the object is within the boss 'hitbox'
-    if ( ( object_pos.x - 15 < abs(position.x) && object_pos.x + 15 > abs(position.x) ) && 
+    if ( ( abs(object_pos.x) - 15 < abs(position.x) && abs(object_pos.x) + 15 > abs(position.x) ) && 
          ( object_pos.y - 15 < position.y && object_pos.y + 15 > position.y )  ){
-           
-           //println("HELLO");
+           //println(health);
            
            // Only collide if the boss is out of i-frames
            if ( i_frames <= 0 ){
+             //println("HIT");
              // Decrease the boss health & reset the i-frames 
              i_frames = total_i_frames;
              health -= 1;

@@ -2,7 +2,7 @@ class Boss {
 
   // Position & movement variables
   PVector position;
-  PVector velocity = new PVector(1.8, 5);
+  PVector velocity = new PVector(1.3, 5);
   PVector acceleration = new PVector(0.1, 0.1);
   int direction = 1;
 

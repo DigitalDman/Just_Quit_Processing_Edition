@@ -1,6 +1,8 @@
 import processing.sound.*;
 
-// MUSIC VARIABLES \\
+// SOUND VARIABLES \\
+// Music converted to mp3 using: https://mp3cow.net/
+// Music used:  youtube.com/watch?v=kHVvmlriSaA&themeRefresh=1
 SoundFile fightin_time;
 
 // VARIABLES \\
@@ -18,7 +20,7 @@ void setup() {
   
   // Setting up my battle music
   fightin_time = new SoundFile(this, "Fightin_Time.mp3" );
-  fightin_time.play(); // Doing this as a temp thing for now
+  fightin_time.play(); // Doing this as a temp thing for now (gotta make it play while playing the game)
   fightin_time.loop();
 } // Close setup
 

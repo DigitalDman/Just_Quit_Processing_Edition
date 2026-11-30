@@ -150,7 +150,7 @@ class Boss {
       pushMatrix();
       scale(-1, 1);
       position.x = -abs(position.x);
-      newAnimation(boss_spritesheet, new PVector(30, 30), new PVector(0, 0), 10, position, 2);
+      newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 0), 10, position, 2);
       popMatrix();
 
       // Constrain boss position when flips
@@ -159,7 +159,7 @@ class Boss {
       pushMatrix();
       scale(1, 1);
       position.x = abs(position.x);
-      newAnimation(boss_spritesheet, new PVector(30, 30), new PVector(0, 0), 10, position, 2);
+      newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 0), 10, position, 2);
       popMatrix();
 
       // Constrain the bosses position
@@ -243,7 +243,7 @@ class Boss {
       pushMatrix();
       scale(-1, 1);
       position.x = -abs(position.x);
-      newAnimation(boss_spritesheet, new PVector(30, 30), new PVector(0, 0), 10, position, 2);
+      newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 0), 10, position, 2);
       popMatrix();
     } // Close left side & timer change if-else
 
@@ -265,7 +265,7 @@ class Boss {
       pushMatrix();
       scale(1, 1);
       position.x = abs(position.x);
-      newAnimation(boss_spritesheet, new PVector(30, 30), new PVector(0, 0), 10, position, 2);
+      newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 0), 10, position, 2);
       popMatrix();
     } // Close right side & timer change if-else
   } // Close dash function

@@ -50,7 +50,7 @@ class Player {
     
     // Decrement the immunity frames
     i_frames -= 1;
-    
+
     // Display the timer \\
     fill(0);
     circle(clock_position.x, clock_position.y, clock_radius + 2); // Circle & rect to actually look like a clock
@@ -205,8 +205,8 @@ class Player {
            // Only collide if the player is out of i-frames
            if ( i_frames <= 0 ){
              // Decrease the players health & reset the i-frames 
-             i_frames = total_i_frames;
              health -= 1;
+             i_frames = total_i_frames;
              
            } // Close immunity frame if
            

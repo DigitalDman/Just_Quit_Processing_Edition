@@ -2,7 +2,7 @@ class Boss {
 
   // Position & movement variables
   PVector position;
-  PVector velocity = new PVector(1.3, 5);
+  PVector velocity = new PVector(1.8, 5);
   PVector acceleration = new PVector(0.1, 0.1);
   int direction = 1;
 
@@ -69,7 +69,7 @@ class Boss {
     current_attack = 1;
 
     // Dash attack initialization
-    total_charge_time = 1 * frameRate;
+    total_charge_time = 0.2 * frameRate;
     dash_charge_timer = total_charge_time; // Start the timer
     
     // Reset the total immunity frames

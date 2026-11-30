@@ -116,6 +116,10 @@ class Boss {
         if (health > 5) {
           current_attack = 1;
         } else {
+          // Confirm that our bullet attack is reset
+          // Clear our bullets list & reset current angle to 40
+          bullets.clear();
+          current_angle = 40;
           // If we're under half health its phase 2 & we go to the bullet rain attack (3)
           current_attack = 3;
         } // Close next attack

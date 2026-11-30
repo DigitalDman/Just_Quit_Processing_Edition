@@ -31,7 +31,7 @@ class Bullet{
     position.y += 50 * sin( radians(angle) );
     
     // Initiating the timer \\
-    spawn_time = 1 * frameRate;
+    spawn_time = 0.5 * frameRate;
     timer_count = 0;
     
   } // Close bullet constructor

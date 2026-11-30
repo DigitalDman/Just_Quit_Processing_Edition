@@ -18,9 +18,10 @@ class Boss {
   float i_frames = 0;
   float total_i_frames;
 
-  // Spritesheet variables
+  // Spritesheet & animation variables
   PImage boss_spritesheet;
   PVector spritesheet_row_col = new PVector(0, 0); // Saving the row & collum of the sprite sheet in a PVector
+  int frames_passed = 0; // Count how many animation frames have passed
 
   //// ATTACK VARIABLES \\\\
   int current_attack = 1; // Track what our current attack is
@@ -38,7 +39,7 @@ class Boss {
   String current_side = "RIGHT";
   int current_dash = 0; // Track how many times we've dashing
   int dash_ammount = 3; // Track how many times we're dashing
-  int vel_multiplier = 6;
+  int vel_multiplier = 1;
   // Charge timer & timer length
   float dash_charge_timer;
   float total_charge_time;
@@ -69,7 +70,7 @@ class Boss {
     current_attack = 1;
 
     // Dash attack initialization
-    total_charge_time = 0.2 * frameRate;
+    total_charge_time = 1 * frameRate;
     dash_charge_timer = total_charge_time; // Start the timer
     
     // Reset the total immunity frames
@@ -212,10 +213,12 @@ class Boss {
     if (frameCount % fps == 0) {
       //println(spritesheet_row_col);
       spritesheet_row_col.x += 1;
-
+      
       if (spritesheet_row_col.x == frames) {
         spritesheet_row_col.x = 0;
       } // Close frame-reset
+      
+      frames_passed += 1; // Incriment frames passed variable
     } // Close row incrimentation
 
     copy(sprite_sheet,
@@ -241,13 +244,15 @@ class Boss {
         current_side = "RIGHT";
         dash_charge_timer = total_charge_time;
       } // Close movement if.
-    } else {
+      
+      // Decrement our timer IF we're not switching sides
+    } else if (current_side != "RIGHT") {
       dash_charge_timer -= 1; // Update our charge timer to telegraph the attack
       // Flip the sprite & position since we're charging facing left
       pushMatrix();
-      scale(-1, 1);
-      position.x = -abs(position.x);
-      newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 0), 10, position, 2);
+      scale(1, 1);
+      position.x = abs(position.x);
+      newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 1), 5, position, 2);
       popMatrix();
     } // Close left side & timer change if-else
 
@@ -263,15 +268,17 @@ class Boss {
         dash_charge_timer = total_charge_time;
         //println("END");
       } // Close movement if.
-    } else {
+    } else if (current_side != "LEFT"){
       dash_charge_timer -= 1; // Update our charge timer to telegraph the attack
       // Reset the scale & position as we're charging to face the right
       pushMatrix();
-      scale(1, 1);
-      position.x = abs(position.x);
-      newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 0), 10, position, 2);
+      scale(-1, 1);
+      position.x = -abs(position.x);
+      newAnimation(boss_spritesheet, new PVector(32, 32), 
+                   new PVector(0, 1), 10, position, 2);
       popMatrix();
     } // Close right side & timer change if-else
+    
   } // Close dash function
 
 

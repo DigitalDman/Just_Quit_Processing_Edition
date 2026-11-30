@@ -14,6 +14,10 @@ class Boss {
   PImage health_outline;
   PVector bar_size = new PVector(170, 117); // these are the dimentions I drew it at
 
+  // Immunity Frames
+  float i_frames = 0;
+  float total_i_frames;
+
   // Spritesheet variables
   PImage boss_spritesheet;
   PVector spritesheet_row_col = new PVector(0, 0); // Saving the row & collum of the sprite sheet in a PVector
@@ -67,6 +71,9 @@ class Boss {
     // Dash attack initialization
     total_charge_time = 1 * frameRate;
     dash_charge_timer = total_charge_time; // Start the timer
+    
+    // Reset the total immunity frames
+    total_i_frames = 0.6 * frameRate;
   } // Close constructor
 
 
@@ -87,7 +94,8 @@ class Boss {
         // Reset follow timer
         follow_timer = 0;
 
-        // Randomize dash count (between 3 & 5)
+        // Randomize dash count (between 3 & 5) & reset the dash counter
+        current_dash = 0;
         dash_ammount = int( random(3, 5) );
 
         // Move onto attack #2
@@ -218,7 +226,7 @@ class Boss {
   void dash() {
 
     // DASH RIGHT LOGIC
-    if (current_side == "LEFT" && dash_charge_timer <= 0) {
+    if (current_side == "LEFT" && dash_charge_timer <= 0 && current_side != "RIGHT") {
       // Make sure we dash right if we're on the left side & our charge time is over
 
       // Keep checking to see if we're at the end. The dash is at *6 x-velocity.
@@ -240,7 +248,7 @@ class Boss {
 
 
     // DASH LEFT LOGIC
-    if (current_side == "RIGHT" && dash_charge_timer <= 0) {
+    if (current_side == "RIGHT" && dash_charge_timer <= 0 && current_side != "LEFT") {
 
       // Keep checking to see if we're at the end
       if ( move(dash_positions[0], new PVector(velocity.x * vel_multiplier, velocity.y) ) ) {
@@ -281,6 +289,7 @@ class Boss {
 
         // Randomize the angle interval if we still need to generate the bullets
         if (current_angle <= 150) {
+          println("HI");
           angle_interval = int( random(12, 20) );
         } // Close angle_interval randomizer
 
@@ -317,4 +326,25 @@ class Boss {
       } // Close jump else (when the boss is near the top)
     } // Close center move if */
   } // Close bullet rain function
+ 
+ 
+  ////// Collision function
+  void collision( PVector object_pos ){
+    
+    // Detect if the object is within the boss 'hitbox'
+    if ( ( object_pos.x - 15 < abs(position.x) && object_pos.x + 15 > abs(position.x) ) && 
+         ( object_pos.y - 15 < position.y && object_pos.y + 15 > position.y )  ){
+           
+           //println("HELLO");
+           
+           // Only collide if the boss is out of i-frames
+           if ( i_frames <= 0 ){
+             // Decrease the boss health & reset the i-frames 
+             i_frames = total_i_frames;
+             health -= 1;
+           } // Close immunity frame if
+           
+     }// Close hitbox detection
+  } // Close collision function
+   
 } // close player class

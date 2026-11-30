@@ -12,7 +12,7 @@ class Player {
   int jump_velocity = -4;
 
   // Cooldown & I frames \\
-  float i_frames_left = 0;
+  float i_frames = 0;
   float total_i_frames;
 
   float cooldown = 0;
@@ -36,7 +36,7 @@ class Player {
     position = pos; // set player position
 
     // initialize variables
-    total_i_frames = 0.3 * frameRate; // So we have 0.3 seconds of I frames
+    total_i_frames = 0.6 * frameRate; // So we have 0.3 seconds of I frames
     cooldown_length = 5 * frameRate;
     cooldown = cooldown_length;
   
@@ -47,6 +47,9 @@ class Player {
 
   void display() {
     move();
+    
+    // Decrement the immunity frames
+    i_frames -= 1;
     
     // Display the timer \\
     fill(0);
@@ -66,6 +69,7 @@ class Player {
       image( heart, 32 + (32 * i), 32, 32, 32 ); // Scaleing down to 32x32 since 64x64 is way too big for what I want
     } // close hp for loop
   } // close display func
+
 
 
   void move() {
@@ -114,10 +118,12 @@ class Player {
         /* If you can slam:
            Increase your gravitational acceleration
            reset the slam cooldown
+           Start up the i-frames
            Set the slam variable to true
         */
         grav_acceleration *= 50;
         cooldown = cooldown_length;
+        i_frames = total_i_frames;
         slam = true;
       } // Close slam attack if
       
@@ -150,6 +156,7 @@ class Player {
     //println(position.x);
   } // Close move func
 
+
   // open newAnimation
   void newAnimation(PImage sprite_sheet, PVector sprite_size, PVector start_cell, int fps, PVector target_pos, int frames) {
     
@@ -181,4 +188,26 @@ class Player {
       int(sprite_size.x), int(sprite_size.y) );
     
   } // close Split Sprites func
+  
+  
+  ////// Collision function
+  void collision( PVector object_pos ){
+    
+    // Detect if the object is within the players 'hitbox'
+    if ( ( abs(object_pos.x) - 15 < position.x && abs(object_pos.x) + 15 > position.x) && 
+         ( object_pos.y - 15 < position.y && object_pos.y + 15 > position.y)  ){
+           
+           //println("HELLO");
+           
+           // Only collide if the player is out of i-frames
+           if ( i_frames <= 0 ){
+             // Decrease the players health & reset the i-frames 
+             i_frames = total_i_frames;
+             health -= 1;
+             
+           } // Close immunity frame if
+           
+     }// Close hitbox detection
+  } // Close collision function
+  
 } // close player class

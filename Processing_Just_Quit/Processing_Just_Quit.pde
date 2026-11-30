@@ -25,19 +25,34 @@ void setup() {
 
 void draw() {
   background(65, 138, 186);
-  // Update our player & boss displays
-  player.display();
-  boss.display();
-  
-  // Feed the boss the player position
-  boss.player_position = player.position.copy();
-  
   
   // Draw ground
   fill(82, 166, 93);
   rectMode(CORNERS);
   noStroke();
   rect(0, 350, width, height);
+  
+  // Update our player & boss displays
+  player.display();
+  boss.display();
+  
+  // Check the collision (boss hitting player)
+  player.collision( boss.position.copy() );
+  
+  // Check if the bullets hit the player
+  for ( Bullet bullet : boss.bullets ){
+    player.collision( bullet.position.copy() );
+  } // close bullet for loop
+  
+  // Check if the player slam attacks the boss
+  if ( player.slam ){
+    boss.collision( player.position.copy() );
+  } // close slam if
+  
+  
+  // Feed the boss the player position
+  boss.player_position = player.position.copy();
+  
 } // Close draw
 
 

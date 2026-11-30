@@ -19,7 +19,7 @@ class Bullet{
   Bullet( PVector boss_pos, float angle ){
     // Set the initial bullet position to the center of the boss
     //println(angle);
-    position = new PVector(abs(boss_pos.x), boss_pos.y );
+    position = new PVector(abs(boss_pos.x), 50 );
     
     // Calculate the x & y velocity vectors
     velocity.x = total_velocity * cos( radians(angle) );

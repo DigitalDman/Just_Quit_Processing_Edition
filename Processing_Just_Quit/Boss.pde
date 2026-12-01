@@ -70,8 +70,8 @@ class Boss {
     current_attack = 1;
 
     // Dash attack initialization
-    total_charge_time = 1 * frameRate;
-    dash_charge_timer = total_charge_time; // Start the timer
+    total_charge_time = 0.5 * frameRate;
+    dash_charge_timer = 0; // Start the timer
     
     // Reset the total immunity frames
     total_i_frames = 0.5 * frameRate;
@@ -160,7 +160,7 @@ class Boss {
         row_offset = 3;
     } else if (is_dashing && frames_passed > 2){
         row_offset = 4;
-    }
+    } // Close row offset if
     
     // Find out what direction we want to go in
     // Using abs to make sure its the normal positions & not the flipped ones
@@ -208,6 +208,7 @@ class Boss {
       return false;
     } // Close side detection if's
   } // close move func
+
 
   // Animate sprite sheet function
   // open newAnimation
@@ -278,7 +279,7 @@ class Boss {
       position.x = abs(position.x);
       // Animate the charge until the 1st 2 frames pass, then move over to the next animation
       newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 1 + int(frames_passed > 2) )
-                  , 5, position, 2);
+                  , 2, position, 2);
       popMatrix();
     } // Close left side & timer change if-else
 
@@ -304,7 +305,7 @@ class Boss {
       position.x = -abs(position.x);
       // Same stuff as above
       newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 1 + int(frames_passed > 2 ) )
-                  , 5, position, 2);
+                  , 2, position, 2);
       popMatrix();
     } // Close right side & timer change if-else
     

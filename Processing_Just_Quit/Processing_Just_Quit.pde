@@ -10,6 +10,16 @@ Player player;
 Boss boss;
 boolean space_hit = false; // To make sure you cant hold the jump button to slam attack
 
+
+// Title Screen variable \\
+PImage title_screen;
+boolean game_over = true;
+String winner = "";
+
+// Winner display timer \\
+float end_game_timer = 0;
+float total_end_time;
+
 void setup() {
   size(640, 512);
   imageMode(CENTER); // Set the image mode to the center as all our sprite measurements were done from the center
@@ -17,52 +27,76 @@ void setup() {
   // Initialize classes \\
   boss = new Boss( new PVector(100, 350) );
   player = new Player( new PVector(width/2, height/2) );
-  
+
   // Setting up my battle music
   fightin_time = new SoundFile(this, "Fightin_Time.mp3" );
   //fightin_time.play(); // Doing this as a temp thing for now (gotta make it play while playing the game)
   //fightin_time.loop();
+
+  // Initalize the title screen & game_over variables
+  title_screen = loadImage("title.png");
+  total_end_time = 1 * frameRate;
+  game_over = true;
 } // Close setup
 
 
 void draw() {
-  play();
+  // Show the title screen if its game_over/start
+  if (game_over) {
+    title();
+  } else {
+    // And if its not game_over play the game
+    play();
+  } // Close game_state if
 } // Close draw
+
+// Display all the title_screen info
+void title() {
+  // Display the title screen
+  image( title_screen, width/2, height/2, width, height);
+
+  // Show the control scheme \\
+  words( "CONTROLS", width/2, 200, 50);
+  words( "A & D - Move", width/2, 250, 20);
+  words( "Space (ground) - Jump", width/2, 270, 20);
+  words( "Space (air) - Slam Attack", width/2, 290, 20);
+
+  // Show how to start \\
+  words( "Press Space to Start", width/2, 350, 30);
+} // close title function
 
 
 
 // All gameplay logic is in here
-void play(){
+void play() {
   background(65, 138, 186);
-  
+
   // Draw ground
   fill(82, 166, 93);
   rectMode(CORNERS);
   noStroke();
   rect(0, 350, width, height);
-  
+
   // Update our player & boss displays
   player.display();
   boss.display();
-  
+
   // Check the collision (boss hitting player)
   player.collision( boss.position.copy() );
-  
+
   // Check if the bullets hit the player
-  for ( Bullet bullet : boss.bullets ){
+  for ( Bullet bullet : boss.bullets ) {
     player.collision( bullet.position.copy() );
   } // close bullet for loop
-  
+
   // Check if the player slam attacks the boss
-  if ( player.slam ){
+  if ( player.slam ) {
     boss.collision( player.position.copy() );
   } // close slam if
-  
-  
+
+
   // Feed the boss the player position
   boss.player_position = player.position.copy();
-  
-  
 } // Close play function
 
 
@@ -71,44 +105,64 @@ void play(){
 void keyPressed() {
 
   // Using a fall through switch to detect button inputs (I just like these more than else-ifs & OR's)
+  // Only allow these inputs if its not game_over
+  if (!game_over) {
+    switch (key) {
+    case 'D':
+    case 'd':
+      player.right = true;
+      player.left = false;
+      break;
+
+    case 'A':
+    case 'a':
+      player.left = true;
+      player.right = false;
+      break;
+
+    case ' ':
+    case '1':
+      if (!space_hit) {
+        player.jump_slam = true;
+        space_hit = true;
+        break;
+      } // close if !space_hit
+    } // Close key switch
+  } else {
+    // If its game over & you hit space, start the game
+    if (key == ' ' || key == '1'){
+      game_over = false;
+    } // close start button
+  } // close if game_over
+} // Close keyPressed
+
+
+
+void keyReleased() {
+  // Use a switch to reset the left & right movement
   switch (key) {
   case 'D':
   case 'd':
-    player.right = true;
-    player.left = false;
+    player.right = false;
     break;
 
   case 'A':
   case 'a':
-    player.left = true;
-    player.right = false;
+    player.left = false;
     break;
-
-  case ' ':
-  case '1':
-    if (!space_hit) {
-      player.jump_slam = true;
-      space_hit = true;
-      break;
-    } // close if !space_hit
-  } // Close key switch
-} // Close keyPressed
-
-void keyReleased() {
-  // Use a switch to reset the left & right movement
-  switch (key){
-    case 'D':
-    case 'd':
-      player.right = false;
-      break;
-  
-    case 'A':
-    case 'a':
-      player.left = false;
-      break;
   } // close switch
-  
-  if (space_hit){
+
+  if (space_hit) {
     space_hit = false;
-  } // 
+  } //
 } // close key released
+
+
+// Technacly, this isnt the text function! I only call text() once!
+void words(String text, float x, float y, float size) {
+  // Center the text & set font size
+  textAlign(CENTER);
+  textSize(size);
+
+  text( text, x, y);
+} // close words function

@@ -26,6 +26,13 @@ void setup() {
 
 
 void draw() {
+  play();
+} // Close draw
+
+
+
+// All gameplay logic is in here
+void play(){
   background(65, 138, 186);
   
   // Draw ground
@@ -55,7 +62,10 @@ void draw() {
   // Feed the boss the player position
   boss.player_position = player.position.copy();
   
-} // Close draw
+  
+} // Close play function
+
+
 
 
 void keyPressed() {

@@ -20,6 +20,11 @@ String winner = "";
 float end_game_timer = 0;
 float total_end_time;
 
+// Control scheme display (can switch between cabinet & computer versions)\\
+boolean arcade_cabinet = false;
+String move_control;
+String jump_control;
+
 void setup() {
   size(640, 512);
   imageMode(CENTER); // Set the image mode to the center as all our sprite measurements were done from the center
@@ -37,6 +42,17 @@ void setup() {
   title_screen = loadImage("title.png");
   total_end_time = 1 * frameRate;
   game_over = true;
+  
+  
+  // Set the control scheme (just for the displays)
+  if (arcade_cabinet){
+    move_control = "Joystick";
+    jump_control = "Button 1";
+  } else {
+    move_control = "A & D";
+    jump_control = "Space";
+  } // Close control scheme setting
+  
 } // Close setup
 
 
@@ -50,19 +66,20 @@ void draw() {
   } // Close game_state if
 } // Close draw
 
+
 // Display all the title_screen info
 void title() {
   // Display the title screen
   image( title_screen, width/2, height/2, width, height);
 
-  // Show the control scheme \\
+  // Show the control scheme (concatinate the control scheme)\\
   words( "CONTROLS", width/2, 200, 50);
-  words( "A & D - Move", width/2, 250, 20);
-  words( "Space (ground) - Jump", width/2, 270, 20);
-  words( "Space (air) - Slam Attack", width/2, 290, 20);
+  words( move_control + " - Move", width/2, 250, 20);
+  words( jump_control + " (ground) - Jump", width/2, 270, 20);
+  words( jump_control + " (air) - Slam Attack", width/2, 290, 20);
 
   // Show how to start \\
-  words( "Press Space to Start", width/2, 350, 30);
+  words( "Press " + jump_control + " to Start", width/2, 350, 30);
 } // close title function
 
 

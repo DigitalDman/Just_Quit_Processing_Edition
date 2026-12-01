@@ -130,8 +130,8 @@ void keyPressed() {
     } // Close key switch
   } else {
     // If its game over & you hit space, start the game
-    if (key == ' ' || key == '1'){
-      game_over = false;
+    if (key == ' ' || key == '1') {
+      restart();
     } // close start button
   } // close if game_over
 } // Close keyPressed
@@ -166,3 +166,21 @@ void words(String text, float x, float y, float size) {
 
   text( text, x, y);
 } // close words function
+
+
+
+// Restart function \\
+void restart() {
+  // Reset all the variables
+  space_hit = false; // To make sure you cant hold the jump button to slam attack
+  game_over = true;
+  winner = "";
+  end_game_timer = 0;
+  total_end_time = 1 * frameRate;
+  game_over = false;
+  
+  // Quite literally just creating new objects here
+  boss = new Boss( new PVector(100, 350) );
+  player = new Player( new PVector(width - 100, 350) );
+
+} // close restart function

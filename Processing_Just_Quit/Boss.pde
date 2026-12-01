@@ -39,7 +39,7 @@ class Boss {
   String current_side = "RIGHT";
   int current_dash = 0; // Track how many times we've dashing
   int dash_ammount = 3; // Track how many times we're dashing
-  int vel_multiplier = 1;
+  int vel_multiplier = 6;
   // Charge timer & timer length
   float dash_charge_timer;
   float total_charge_time;
@@ -147,7 +147,21 @@ class Boss {
   boolean move(PVector target_position, PVector vel) {
     // So! We want to take a target position because we can use this to move to set locations for every other attack
     //println(position);
-
+    
+    
+    // Quick math to figure out if we should be playing dash animations or not \\
+    // This resolves to a boolean, havent done anything like this before but its better than 3 lines of a single if
+    boolean is_dashing = (vel.x / velocity.x == vel_multiplier); 
+    int row_offset = 0;
+    
+    //println( frames_passed);
+    // Now to figure out the row offset based off of how far we are
+    if (is_dashing && frames_passed < 2){
+        row_offset = 3;
+    } else if (is_dashing && frames_passed > 2){
+        row_offset = 4;
+    }
+    
     // Find out what direction we want to go in
     // Using abs to make sure its the normal positions & not the flipped ones
     if (abs(target_position.x) < abs(position.x) ) {
@@ -155,7 +169,7 @@ class Boss {
       pushMatrix();
       scale(-1, 1);
       position.x = -abs(position.x);
-      newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 0), 10, position, 2);
+      newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 0 + row_offset), 10, position, 2);
       popMatrix();
 
       // Constrain boss position when flips
@@ -164,7 +178,7 @@ class Boss {
       pushMatrix();
       scale(1, 1);
       position.x = abs(position.x);
-      newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 0), 10, position, 2);
+      newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 0  + row_offset), 10, position, 2);
       popMatrix();
 
       // Constrain the bosses position
@@ -232,17 +246,27 @@ class Boss {
 
   // Dash function for my dash attack \\
   void dash() {
-
+    
+    // This will run for the single frame that's between the charge & lunge
+    // Reset it purely for the lunge animation
+    if (dash_charge_timer == 0){
+      frames_passed = 0;
+      dash_charge_timer -= 1;
+    } // Close if
+    
     // DASH RIGHT LOGIC
-    if (current_side == "LEFT" && dash_charge_timer <= 0 && current_side != "RIGHT") {
+    if (current_side == "LEFT" && dash_charge_timer <= 0 && current_side != "RIGHT" && frames_passed > 2) {
+      
       // Make sure we dash right if we're on the left side & our charge time is over
-
       // Keep checking to see if we're at the end. The dash is at *6 x-velocity.
       if ( move(dash_positions[1], new PVector(velocity.x * 6, velocity.y) )) {
         // Tell our code we're moving onto the next dash, what side we're going to now & reset our charge timer.
         current_dash += 1;
         current_side = "RIGHT";
         dash_charge_timer = total_charge_time;
+        
+        // Reset our current frame for the charge up
+        frames_passed = 0;
       } // Close movement if.
       
       // Decrement our timer IF we're not switching sides
@@ -252,13 +276,15 @@ class Boss {
       pushMatrix();
       scale(1, 1);
       position.x = abs(position.x);
-      newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 1), 5, position, 2);
+      // Animate the charge until the 1st 2 frames pass, then move over to the next animation
+      newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 1 + int(frames_passed > 2) )
+                  , 5, position, 2);
       popMatrix();
     } // Close left side & timer change if-else
 
 
     // DASH LEFT LOGIC
-    if (current_side == "RIGHT" && dash_charge_timer <= 0 && current_side != "LEFT") {
+    if (current_side == "RIGHT" && dash_charge_timer <= 0 && current_side != "LEFT"  && frames_passed > 2) {
 
       // Keep checking to see if we're at the end
       if ( move(dash_positions[0], new PVector(velocity.x * vel_multiplier, velocity.y) ) ) {
@@ -266,7 +292,9 @@ class Boss {
         current_dash += 1;
         current_side = "LEFT";
         dash_charge_timer = total_charge_time;
-        //println("END");
+        
+        // Reset our frames_passed to 0
+        frames_passed = 0;
       } // Close movement if.
     } else if (current_side != "LEFT"){
       dash_charge_timer -= 1; // Update our charge timer to telegraph the attack
@@ -274,8 +302,9 @@ class Boss {
       pushMatrix();
       scale(-1, 1);
       position.x = -abs(position.x);
-      newAnimation(boss_spritesheet, new PVector(32, 32), 
-                   new PVector(0, 1), 10, position, 2);
+      // Same stuff as above
+      newAnimation(boss_spritesheet, new PVector(32, 32), new PVector(0, 1 + int(frames_passed > 2 ) )
+                  , 5, position, 2);
       popMatrix();
     } // Close right side & timer change if-else
     

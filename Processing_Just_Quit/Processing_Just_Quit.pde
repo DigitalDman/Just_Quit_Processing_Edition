@@ -30,8 +30,8 @@ void setup() {
   imageMode(CENTER); // Set the image mode to the center as all our sprite measurements were done from the center
 
   // Initialize classes \\
-  boss = new Boss( new PVector(100, 350) );
-  player = new Player( new PVector(width/2, height/2) );
+  boss = new Boss( new PVector(width - 20, 350) );
+  player = new Player( new PVector(20, height/2) );
 
   // Setting up my battle music
   fightin_time = new SoundFile(this, "Fightin_Time.mp3" );
@@ -41,6 +41,7 @@ void setup() {
   // Initalize the title screen & game_over variables
   title_screen = loadImage("title.png");
   total_end_time = 1 * frameRate;
+  end_game_timer = total_end_time;
   game_over = true;
   
   
@@ -58,7 +59,7 @@ void setup() {
 
 void draw() {
   // Show the title screen if its game_over/start
-  if (game_over) {
+  if (game_over && end_game_timer >= total_end_time) {
     title();
   } else {
     // And if its not game_over play the game
@@ -114,6 +115,39 @@ void play() {
 
   // Feed the boss the player position
   boss.player_position = player.position.copy();
+  
+  // Check the game_over states
+  // If the boss dies, say the players the winner
+  rectMode(CORNERS);
+  if (boss.health <= 0){
+    // Set the variables \\
+    game_over = true;
+    winner = "You";
+    player.health = 5; // Make sure the player CANT die on this screen
+    
+    // Fill the screen w/ the player colours
+    fill(22, 204, 180);
+    rect(0,0, width, height);
+  }else if (player.health <= 0){
+    // Set the variables \\
+    game_over = true;
+    winner = "Boss";
+    boss.health = 5; // Make sure the boss CANT die on this screen
+    
+    // Fill the screen w/ the player colours
+    fill(205, 71, 87);
+    rect(0,0, width, height);
+  } else {
+    game_over = false;
+  } // close game_over_conditions
+  
+  // Display the game_over text for 1 second
+  if (game_over && end_game_timer < total_end_time){
+    end_game_timer += 1;
+    // Display who won
+    words(winner +" wins!", width/2, height/2, 50);
+  } // close game_over logic
+  
 } // Close play function
 
 
@@ -177,6 +211,9 @@ void keyReleased() {
 
 // Technacly, this isnt the text function! I only call text() once!
 void words(String text, float x, float y, float size) {
+  // Reset the text colour to white
+  fill(255);
+  
   // Center the text & set font size
   textAlign(CENTER);
   textSize(size);
@@ -189,12 +226,11 @@ void words(String text, float x, float y, float size) {
 // Restart function \\
 void restart() {
   // Reset all the variables
+  game_over = false;
   space_hit = false; // To make sure you cant hold the jump button to slam attack
-  game_over = true;
   winner = "";
   end_game_timer = 0;
   total_end_time = 1 * frameRate;
-  game_over = false;
   
   // Quite literally just creating new objects here
   boss = new Boss( new PVector(100, 350) );

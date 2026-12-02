@@ -1,9 +1,11 @@
 import processing.sound.*;
 
 // SOUND VARIABLES \\
-// Music converted to mp3 using: https://mp3cow.net/
-// Music used:  youtube.com/watch?v=kHVvmlriSaA&themeRefresh=1
+/* Music converted to mp3 using: https://mp3cow.net/
+   Fightin' Time:  youtube.com/watch?v=kHVvmlriSaA&themeRefresh=1 
+   Title Music (Triumph): https://www.youtube.com/watch?v=_agTnTURLqM */
 SoundFile fightin_time;
+SoundFile title_music;
 
 // VARIABLES \\
 Player player;
@@ -35,8 +37,11 @@ void setup() {
 
   // Setting up my battle music
   fightin_time = new SoundFile(this, "Fightin_Time.mp3" );
-  //fightin_time.play(); // Doing this as a temp thing for now (gotta make it play while playing the game)
-  //fightin_time.loop();
+  title_music = new SoundFile(this, "Title_Music.mp3" );
+  
+  // Play the title music when we start
+  title_music.play(); 
+  title_music.loop();
 
   // Initalize the title screen & game_over variables
   title_screen = loadImage("title.png");
@@ -61,6 +66,15 @@ void draw() {
   // Show the title screen if its game_over/start
   if (game_over && end_game_timer >= total_end_time) {
     title();
+    
+    // Set the title music when we're on the title screen
+    if (!title_music.isPlaying() ){
+      title_music.play();
+      title_music.loop();
+      fightin_time.stop(); // Stop the battle music
+  } // Close music if
+    
+    
   } else {
     // And if its not game_over play the game
     play();
@@ -145,7 +159,7 @@ void play() {
   if (game_over && end_game_timer < total_end_time){
     end_game_timer += 1;
     // Display who won
-    words(winner +" wins!", width/2, height/2, 50);
+    words(winner +" win!", width/2, height/2, 50);
   } // close game_over logic
   
 } // Close play function
@@ -235,5 +249,12 @@ void restart() {
   // Quite literally just creating new objects here
   boss = new Boss( new PVector(100, 350) );
   player = new Player( new PVector(width - 100, 350) );
+  
+  // Change the music to fightin_time when we start the fight
+  if (!fightin_time.isPlaying() ){
+    fightin_time.play();
+    fightin_time.loop();
+    title_music.stop(); // Stop the title music
+  } // Close music if
 
 } // close restart function

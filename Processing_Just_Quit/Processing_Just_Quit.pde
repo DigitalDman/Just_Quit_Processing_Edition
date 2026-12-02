@@ -95,6 +95,12 @@ void title() {
 
   // Show how to start \\
   words( "Press " + jump_control + " to Start", width/2, 350, 30);
+  
+  // Lable who the player & how to damage
+  words("Player", 110, 175, 20);
+  words("SLAM!", 80, 300, 20);
+  
+  
 } // close title function
 
 

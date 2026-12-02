@@ -27,6 +27,7 @@ class Player {
   // Spritesheet variables
   PImage player_spritesheet;
   PVector spritesheet_row_col = new PVector(0, 0); // Saving the row & collum of the sprite sheet in a PVector
+  PImage slam_icon; // To help show your slams ready
   
   // Health
   int health = 5;
@@ -40,8 +41,10 @@ class Player {
     cooldown_length = 5 * frameRate;
     cooldown = cooldown_length;
   
+    // Initialize sprites/images  
     player_spritesheet = loadImage("Player_Animations.png");
     heart = loadImage("Player_Heart.png");
+    slam_icon = loadImage("Slam_Icon.png");
   } // Close constructor
 
 
@@ -68,6 +71,12 @@ class Player {
     for (int i = 0; i < health; i += 1){
       image( heart, 32 + (32 * i), 32, 32, 32 ); // Scaleing down to 32x32 since 64x64 is way too big for what I want
     } // close hp for loop
+    
+    // Display the slam icon when the cooldowns out
+    if (cooldown <= 0){
+      image( slam_icon, clock_position.x + (clock_radius * 1.5), clock_position.y, 32, 32);
+    } // close slam icon display
+    
   } // close display func
 
 
